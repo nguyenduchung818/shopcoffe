@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cà Phê Mộc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso:  #1A0F07;
+      --roast:     #3D1F08;
+      --caramel:   #A0622A;
+      --gold:      #C89540;
+      --cream:     #F5ECD7;
+      --parchment: #FBF5E9;
+      --milk:      #FFF9F0;
+      --steam:     #E8D5B0;
+      --sage:      #4A7A3A;
+      --berry:     #7A2E3C;
+      --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --sans:  'Montserrat', sans-serif;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--parchment);
+      color: var(--espresso);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--espresso);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      height: 68px;
+      border-bottom: 3px solid var(--gold);
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 14px; margin-right: auto; text-decoration: none; }
+    .logo-icon { font-size: 30px; line-height: 1; }
+    .logo-name { color: var(--gold); font-size: 22px; font-weight: 700; letter-spacing: 0.06em; font-family: var(--serif); line-height: 1.1; }
+    .logo-sub  { color: var(--steam); font-size: 9px; letter-spacing: 0.25em; font-family: var(--sans); font-weight: 600; }
+    .nav-btn {
+      color: var(--steam);
+      background: transparent;
+      border: 1px solid rgba(160,98,42,0.35);
+      border-radius: 4px;
+      padding: 7px 22px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold);
+      color: var(--espresso);
+      border-color: var(--gold);
+    }
+
+    /* ── PAGE SECTIONS ── */
+    .page { display: none; }
+    .page.visible { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--roast);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-orn   { color: rgba(200,149,64,0.35); font-size: 64px; line-height: 1; margin-bottom: 14px; display: block; }
+    .hero-en    { color: var(--gold); font-size: 10px; letter-spacing: 0.4em; font-family: var(--sans); font-weight: 600; margin-bottom: 14px; display: block; }
+    .hero h1    { color: var(--cream); font-size: 54px; font-weight: 700; margin-bottom: 14px; line-height: 1.1; font-family: var(--serif); }
+    .hero p     { color: var(--steam); font-size: 18px; font-style: italic; margin-bottom: 28px; font-family: var(--serif); }
+    .hero-divider { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .hero-line  { width: 60px; height: 1px; background: rgba(200,149,64,0.4); }
+    .hero-dot   { color: var(--gold); font-size: 16px; }
+
+    /* ── FILTERS ── */
+    .filter-bar {
+      background: var(--milk);
+      border-bottom: 1px solid var(--steam);
+      padding: 1.2rem 2rem;
+    }
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-wrap { flex: 1; min-width: 200px; position: relative; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--caramel); pointer-events: none; }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: 6px;
+      border: 1.5px solid var(--steam);
+      background: #fff;
+      font-size: 14px;
+      font-family: var(--sans);
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .cat-pill {
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1.5px solid var(--steam);
+      background: #fff;
+      color: var(--caramel);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--espresso);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .grid-wrap { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--steam);
+      box-shadow: 0 4px 20px rgba(26,15,7,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(26,15,7,0.14);
+    }
+    .card-img-wrap { position: relative; height: 200px; overflow: hidden; }
+    .card-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .card-img { transform: scale(1.07); }
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,15,7,0.6) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .card-cat-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--gold); color: var(--espresso);
+      font-size: 10px; font-family: var(--sans); font-weight: 700;
+      padding: 4px 12px; border-radius: 20px; letter-spacing: 0.06em;
+    }
+    .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .card-title { font-size: 23px; font-weight: 700; color: var(--espresso); margin-bottom: 6px; font-family: var(--serif); line-height: 1.2; }
+    .card-desc  { font-size: 15px; color: var(--caramel); font-style: italic; margin-bottom: 16px; line-height: 1.55; font-family: var(--serif); }
+    .card-line  { height: 0.5px; background: var(--steam); margin-bottom: 14px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .price-label { font-size: 10px; color: var(--caramel); font-family: var(--sans); letter-spacing: 0.15em; font-weight: 600; margin-bottom: 2px; }
+    .price-num   { font-size: 21px; font-weight: 700; color: var(--roast); font-family: var(--serif); }
+    .badge {
+      font-size: 10px; padding: 5px 12px; border-radius: 20px;
+      font-family: var(--sans); font-weight: 700; letter-spacing: 0.08em;
+    }
+    .badge-available { background: #EEF7EE; color: var(--sage); border: 1px solid rgba(74,122,58,0.3); }
+    .badge-sold      { background: #FDF0ED; color: var(--berry); border: 1px solid rgba(122,46,60,0.3); }
+    .empty-msg { text-align: center; padding: 5rem; color: var(--caramel); font-style: italic; font-size: 20px; }
+    .footer-orn { text-align: center; margin-top: 4rem; color: rgba(200,149,64,0.5); font-size: 22px; }
+    .footer-sub { text-align: center; font-size: 11px; color: var(--caramel); font-family: var(--sans); letter-spacing: 0.2em; margin-top: 8px; padding-bottom: 2rem; }
+
+    /* ── ADMIN ── */
+    .admin-hero {
+      background: var(--espresso);
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .admin-hero-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .admin-title { color: var(--gold); font-size: 28px; font-weight: 700; font-family: var(--serif); }
+    .admin-sub   { color: var(--steam); font-size: 10px; font-family: var(--sans); letter-spacing: 0.2em; margin-top: 3px; }
+    .add-btn {
+      background: var(--gold); color: var(--espresso);
+      border: none; border-radius: 6px;
+      padding: 11px 24px; font-weight: 700; font-size: 11px;
+      font-family: var(--sans); letter-spacing: 0.12em;
+      cursor: pointer; text-transform: uppercase; transition: opacity 0.2s;
+    }
+    .add-btn:hover { opacity: 0.88; }
+    .admin-body { max-width: 1200px; margin: 0 auto; padding: 2rem 2.5rem; }
+    .table-wrap {
+      background: #fff; border-radius: 10px;
+      border: 1px solid var(--steam); overflow: hidden;
+      box-shadow: 0 4px 20px rgba(26,15,7,0.06);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: var(--roast); color: var(--gold);
+      padding: 13px 16px; text-align: left;
+      font-size: 10px; font-family: var(--sans);
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 16px; font-size: 13px;
+      color: var(--roast); border-bottom: 1px solid var(--cream);
+      font-family: var(--sans); vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: rgba(251,245,233,0.6); }
+    tbody tr:hover { background: var(--cream); }
+    .td-id   { color: var(--gold); font-weight: 700; }
+    .td-name { font-size: 16px; font-weight: 700; color: var(--espresso); font-family: var(--serif); }
+    .td-price{ font-weight: 700; color: var(--caramel); }
+    .thumb   { width: 58px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--steam); display: block; }
+    .btn-edit {
+      padding: 5px 14px; border-radius: 5px;
+      border: 1px solid rgba(58,107,212,0.25);
+      background: #EEF2FF; color: #2A4BD4;
+      font-weight: 700; font-size: 11px;
+      font-family: var(--sans); cursor: pointer; margin-right: 6px;
+    }
+    .btn-del {
+      padding: 5px 14px; border-radius: 5px;
+      border: 1px solid rgba(122,46,60,0.25);
+      background: #FDF0ED; color: var(--berry);
+      font-weight: 700; font-size: 11px;
+      font-family: var(--sans); cursor: pointer;
+    }
+    .btn-edit:hover { background: #dde4ff; }
+    .btn-del:hover  { background: #fae0dd; }
+
+    /* ── MODAL ── */
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(26,15,7,0.72);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .modal-box {
+      background: var(--parchment);
+      border-radius: 14px;
+      padding: 2.5rem;
+      width: 500px;
+      max-width: 94vw;
+      max-height: 92vh;
+      overflow-y: auto;
+      border: 2px solid rgba(200,149,64,0.25);
+    }
+    .modal-title { font-size: 27px; font-weight: 700; color: var(--espresso); font-family: var(--serif); margin-bottom: 2px; }
+    .modal-sub   { font-size: 10px; color: var(--caramel); font-family: var(--sans); letter-spacing: 0.18em; margin-bottom: 1.75rem; display: block; }
+    .form-group  { margin-bottom: 18px; }
+    .form-label  { display: block; font-size: 10px; font-weight: 700; color: var(--caramel); font-family: var(--sans); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+    .form-input, .form-select {
+      width: 100%; padding: 10px 14px;
+      border-radius: 6px; border: 1.5px solid var(--steam);
+      background: #fff; font-size: 14px;
+      font-family: var(--sans); color: var(--espresso); outline: none;
+      transition: border-color 0.2s;
+    }
+    /* Thêm style riêng cho input type file */
+    input[type="file"].form-input {
+      padding: 7px 10px;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--gold); }
+    .form-error { color: var(--berry); font-size: 11px; font-family: var(--sans); margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+    .modal-btns {
+      display: flex; gap: 12px; justify-content: flex-end;
+      margin-top: 8px; padding-top: 16px;
+      border-top: 1px solid var(--steam);
+    }
+    .btn-cancel {
+      padding: 10px 22px; border-radius: 6px;
+      border: 1.5px solid var(--steam);
+      background: transparent; color: var(--caramel);
+      font-weight: 700; font-size: 11px;
+      font-family: var(--sans); letter-spacing: 0.08em; cursor: pointer;
+    }
+    .btn-save {
+      padding: 10px 22px; border-radius: 6px;
+      border: none; background: var(--gold);
+      color: var(--espresso); font-weight: 700;
+      font-size: 11px; font-family: var(--sans);
+      letter-spacing: 0.08em; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-save:hover { opacity: 0.88; }
+    .btn-danger {
+      padding: 10px 22px; border-radius: 6px;
+      border: none; background: var(--berry);
+      color: #fff; font-weight: 700; font-size: 11px;
+      font-family: var(--sans); letter-spacing: 0.08em; cursor: pointer;
+    }
+    .del-box { border: 2px solid rgba(122,46,60,0.2); }
+    .del-box .modal-sub { color: var(--berry); }
+    .del-text { color: var(--caramel); font-size: 16px; font-family: var(--serif); font-style: italic; line-height: 1.6; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo-wrap" href="#">
+    <span class="logo-icon">☕</span>
+    <div>
+      <div class="logo-name">Cà Phê Mộc</div>
+      <div class="logo-sub">EST. 2020 · HÀ NỘI</div>
+    </div>
+  </a>
+  <button class="nav-btn active" onclick="showPage('customer')">Thực Đơn</button>
+  <button class="nav-btn" onclick="showPage('admin')">Quản Trị</button>
+</nav>
+
+<div id="page-customer" class="page visible">
+
+  <div class="hero">
+    <span class="hero-orn">✦</span>
+    <span class="hero-en">OUR MENU · THỰC ĐƠN</span>
+    <h1>Hương Vị Từ Đất Trời</h1>
+    <p>Mỗi tách cà phê là một câu chuyện — được kể bằng ngọn lửa, thời gian và tình yêu</p>
+    <div class="hero-divider">
+      <div class="hero-line"></div>
+      <span class="hero-dot">✦</span>
+      <div class="hero-line"></div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="search-input" type="text" placeholder="Tìm kiếm thức uống..." oninput="renderProducts()" />
+      </div>
+      <button class="cat-pill active" data-cat="all" onclick="filterByCat('all',this)">Tất cả</button>
+      <button class="cat-pill" data-cat="1" onclick="filterByCat('1',this)">☕ Cà phê pha máy</button>
+      <button class="cat-pill" data-cat="2" onclick="filterByCat('2',this)">🫖 Cà phê truyền thống</button>
+      <button class="cat-pill" data-cat="3" onclick="filterByCat('3',this)">🍵 Trà trái cây</button>
+      <button class="cat-pill" data-cat="4" onclick="filterByCat('4',this)">🥤 Đồ uống khác</button>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <div class="product-grid" id="product-grid"></div>
+    <div class="empty-msg" id="empty-msg" style="display:none">Không tìm thấy thức uống phù hợp.</div>
+    <div class="footer-orn">✦ ✦ ✦</div>
+    <div class="footer-sub">CÀ PHÊ MỘC · HÀ NỘI · 2020</div>
+  </div>
+</div>
+
+<div id="page-admin" class="page">
+
+  <div class="admin-hero">
+    <div class="admin-hero-inner">
+      <div>
+        <div class="admin-title">Quản Lý Sản Phẩm</div>
+        <div class="admin-sub" id="admin-sub">ADMIN DASHBOARD · 8 SẢN PHẨM</div>
+      </div>
+      <button class="add-btn" onclick="openAddModal()">+ Thêm Sản Phẩm</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Hình ảnh</th><th>Tên sản phẩm</th>
+            <th>Danh mục</th><th>Giá bán</th><th>Trạng thái</th>
+            <th>Ngày tạo</th><th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-form">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title">Thêm Sản Phẩm Mới</div>
+    <span class="modal-sub" id="modal-sub">THÊM MÓN MỚI VÀO THỰC ĐƠN</span>
+    <div class="form-group">
+      <label class="form-label">Tên sản phẩm</label>
+      <input class="form-input" id="f-name" type="text" placeholder="VD: Cappuccino" />
+      <div class="form-error" id="err-name">⚠ Tên sản phẩm không được để trống</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Giá bán (VNĐ)</label>
+      <input class="form-input" id="f-price" type="number" placeholder="VD: 55000" />
+      <div class="form-error" id="err-price">⚠ Giá phải là số lớn hơn 0</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mô tả ngắn</label>
+      <input class="form-input" id="f-desc" type="text" placeholder="Mô tả hương vị..." />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Hình ảnh (Chọn từ máy)</label>
+      <input class="form-input" id="f-file" type="file" accept="image/*" onchange="previewImage(event)" />
+      <img id="f-preview" src="" style="width: 120px; height: 90px; object-fit: cover; margin-top: 10px; border-radius: 6px; border: 1px solid var(--steam); display: none;" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Danh mục</label>
+      <select class="form-select" id="f-cat">
+        <option value="">-- Chọn danh mục --</option>
+        <option value="1">☕ Cà phê pha máy</option>
+        <option value="2">🫖 Cà phê truyền thống</option>
+        <option value="3">🍵 Trà trái cây</option>
+        <option value="4">🥤 Đồ uống khác</option>
+      </select>
+      <div class="form-error" id="err-cat">⚠ Vui lòng chọn danh mục</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Trạng thái</label>
+      <select class="form-select" id="f-status">
+        <option value="Còn hàng">✓ Còn hàng</option>
+        <option value="Hết hàng">✗ Hết hàng</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('modal-form')">Hủy</button>
+      <button class="btn-save" id="btn-save" onclick="handleSave()">Thêm vào thực đơn</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-del">
+  <div class="modal-box del-box" style="max-width:420px">
+    <div class="modal-title">Xác Nhận Xóa</div>
+    <span class="modal-sub">THAO TÁC NÀY KHÔNG THỂ HOÀN TÁC</span>
+    <p class="del-text" id="del-text"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('modal-del')">Giữ lại</button>
+      <button class="btn-danger" onclick="confirmDelete()">Xóa sản phẩm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cats = {
+  1: { name: "Cà phê pha máy",      icon: "☕" },
+  2: { name: "Cà phê truyền thống",   icon: "🫖" },
+  3: { name: "Trà trái cây",          icon: "🍵" },
+  4: { name: "Đồ uống khác",          icon: "🥤" },
+};
+
+let products = [
+  { id:1, name:"Espresso",       price:35000, description:"Tinh chất cà phê đậm đặc, thơm nồng — linh hồn của mọi thức uống.",  image_url:"https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80",  category_id:1, status:"Còn hàng",    created_at:"2024-01-10" },
+  { id:2, name:"Cappuccino",     price:55000, description:"Espresso hoà quyện cùng sữa tươi và bọt sữa mịn như mây.",            image_url:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80",  category_id:1, status:"Còn hàng",    created_at:"2024-01-10" },
+  { id:3, name:"Latte",          price:60000, description:"Nhẹ nhàng, béo ngậy — hoàn hảo cho buổi sáng chậm rãi.",              image_url:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",  category_id:1, status:"Còn hàng",    created_at:"2024-01-11" },
+  { id:4, name:"Cà phê phin đen",price:25000, description:"Vị đắng thuần khiết từ hạt rang truyền thống Việt Nam.",               image_url:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",  category_id:2, status:"Còn hàng",    created_at:"2024-01-12" },
+  { id:5, name:"Cà phê sữa đá",  price:30000, description:"Sữa đặc ngọt ngào gặp cà phê phin — biểu tượng Việt.",                image_url:"https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?w=600&q=80", category_id:2, status:"Còn hàng",    created_at:"2024-01-12" },
+  { id:6, name:"Trà đào cam sả", price:45000, description:"Thanh mát với đào tươi, cam vàng và sả hương dịu.",                   image_url:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",  category_id:3, status:"Còn hàng",    created_at:"2024-01-13" },
+  { id:7, name:"Trà vải dứa",    price:45000, description:"Hương nhiệt đới nồng nàn — vải thiều và dứa chín mọng.",               image_url:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",  category_id:3, status:"Hết hàng", created_at:"2024-01-14" },
+  { id:8, name:"Matcha Latte",   price:65000, description:"Bột matcha Nhật Bản thượng hạng, sữa tươi mềm mại.",                  image_url:"https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80",  category_id:4, status:"Còn hàng",    created_at:"2024-01-15" },
+];
+
+let nextId = 9;
+let currentCat = "all";
+let editingId  = null;
+let deleteId   = null;
+
+// Biến lưu trữ ảnh tải lên (chuỗi Base64)
+let currentUploadedImage = "";
+
+const fmt = p => new Intl.NumberFormat("vi-VN", { style:"currency", currency:"VND" }).format(p);
+const fallback = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80";
+
+// ── XỬ LÝ CHỌN ẢNH TỪ FOLDER ─────────────────────
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      currentUploadedImage = e.target.result; // Lưu chuỗi Base64
+      const preview = document.getElementById("f-preview");
+      preview.src = currentUploadedImage;
+      preview.style.display = "block";
+    };
+    reader.readAsDataURL(file); // Đọc file thành URL Base64
+  }
+}
+
+// ── NAV ──────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("visible"));
+  document.getElementById("page-" + name).classList.add("visible");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  if (name === "admin") renderAdmin();
+}
+
+// ── FILTER ───────────────────────────────────────
+function filterByCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+  renderProducts();
+}
+
+// ── PRODUCT GRID ──────────────────────────────────
+function renderProducts() {
+  const q = document.getElementById("search-input").value.toLowerCase();
+  const list = products.filter(p =>
+    (currentCat === "all" || p.category_id === Number(currentCat)) &&
+    p.name.toLowerCase().includes(q)
+  );
+  const grid  = document.getElementById("product-grid");
+  const empty = document.getElementById("empty-msg");
+  if (!list.length) { grid.innerHTML = ""; empty.style.display = "block"; return; }
+  empty.style.display = "none";
+  grid.innerHTML = list.map(p => {
+    const cat = cats[p.category_id] || {};
+    const badge = p.status === "Còn hàng"
+      ? `<span class="badge badge-available">✓ Còn hàng</span>`
+      : `<span class="badge badge-sold">✗ Hết hàng</span>`;
+    return `
+      <div class="product-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="${p.image_url}" alt="${p.name}" onerror="this.src='${fallback}'" />
+          <div class="card-overlay"></div>
+          ${cat.name ? `<span class="card-cat-badge">${cat.icon} ${cat.name}</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-desc">${p.description}</div>
+          <div class="card-line"></div>
+          <div class="card-footer">
+            <div>
+              <div class="price-label">GIÁ</div>
+              <div class="price-num">${fmt(p.price)}</div>
+            </div>
+            ${badge}
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ── ADMIN TABLE ───────────────────────────────────
+function renderAdmin() {
+  document.getElementById("admin-sub").textContent = `ADMIN DASHBOARD · ${products.length} SẢN PHẨM`;
+  const tbody = document.getElementById("admin-tbody");
+  tbody.innerHTML = products.map((p, i) => {
+    const cat = cats[p.category_id] || {};
+    const badge = p.status === "Còn hàng"
+      ? `<span class="badge badge-available">Còn hàng</span>`
+      : `<span class="badge badge-sold">Hết hàng</span>`;
+    return `
+      <tr>
+        <td class="td-id">${p.id}</td>
+        <td><img class="thumb" src="${p.image_url}" alt="" onerror="this.src='${fallback}'" /></td>
+        <td class="td-name">${p.name}</td>
+        <td>${cat.icon || ""} ${cat.name || ""}</td>
+        <td class="td-price">${fmt(p.price)}</td>
+        <td>${badge}</td>
+        <td style="font-size:11px">${p.created_at}</td>
+        <td>
+          <button class="btn-edit" onclick="openEditModal(${p.id})">Sửa</button>
+          <button class="btn-del"  onclick="openDeleteModal(${p.id})">Xóa</button>
+        </td>
+      </tr>`;
+  }).join("");
+}
+
+// ── MODAL HELPERS ─────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.getElementById("modal-form").addEventListener("click", function(e) {
+  if (e.target === this) closeModal("modal-form");
+});
+document.getElementById("modal-del").addEventListener("click", function(e) {
+  if (e.target === this) closeModal("modal-del");
+});
+
+function clearErrors() {
+  ["err-name","err-price","err-cat"].forEach(id => {
+    document.getElementById(id).classList.remove("show");
+  });
+}
+
+function openAddModal() {
+  editingId = null;
+  document.getElementById("modal-title").textContent = "Thêm Sản Phẩm Mới";
+  document.getElementById("modal-sub").textContent   = "THÊM MÓN MỚI VÀO THỰC ĐƠN";
+  document.getElementById("btn-save").textContent    = "Thêm vào thực đơn";
+  
+  ["f-name","f-price","f-desc","f-file"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-cat").value    = "";
+  document.getElementById("f-status").value = "Còn hàng";
+  
+  // Xóa ảnh preview
+  currentUploadedImage = "";
+  document.getElementById("f-preview").style.display = "none";
+  document.getElementById("f-preview").src = "";
+
+  clearErrors();
+  openModal("modal-form");
+}
+
+function openEditModal(id) {
+  editingId = id;
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("modal-title").textContent = "Chỉnh Sửa Sản Phẩm";
+  document.getElementById("modal-sub").textContent   = "CẬP NHẬT THÔNG TIN SẢN PHẨM";
+  document.getElementById("btn-save").textContent    = "Lưu thay đổi";
+  
+  document.getElementById("f-name").value   = p.name;
+  document.getElementById("f-price").value  = p.price;
+  document.getElementById("f-desc").value   = p.description;
+  document.getElementById("f-cat").value    = p.category_id;
+  document.getElementById("f-status").value = p.status;
+  document.getElementById("f-file").value   = ""; // Reset file input
+
+  // Hiển thị ảnh hiện tại
+  currentUploadedImage = p.image_url;
+  const preview = document.getElementById("f-preview");
+  if (p.image_url) {
+    preview.src = p.image_url;
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+  }
+
+  clearErrors();
+  openModal("modal-form");
+}
+
+function openDeleteModal(id) {
+  deleteId = id;
+  const p = products.find(x => x.id === id);
+  document.getElementById("del-text").innerHTML =
+    `Bạn có chắc muốn xóa sản phẩm <strong style="color:var(--espresso)">"${p.name}"</strong> khỏi thực đơn không?`;
+  openModal("modal-del");
+}
+
+// ── SAVE ─────────────────────────────────────────
+function handleSave() {
+  clearErrors();
+  const name  = document.getElementById("f-name").value.trim();
+  const price = Number(document.getElementById("f-price").value);
+  const cat   = document.getElementById("f-cat").value;
+  let valid = true;
+  if (!name)             { document.getElementById("err-name").classList.add("show");  valid = false; }
+  if (!price || price<=0){ document.getElementById("err-price").classList.add("show"); valid = false; }
+  if (!cat)              { document.getElementById("err-cat").classList.add("show");   valid = false; }
+  if (!valid) return;
+
+  const data = {
+    name, price,
+    description: document.getElementById("f-desc").value,
+    image_url:   currentUploadedImage || fallback, // Lấy ảnh Base64 vừa chọn hoặc ảnh mặc định
+    category_id: Number(cat),
+    status:      document.getElementById("f-status").value,
+  };
+
+  if (editingId === null) {
+    products.push({ id: nextId++, ...data, created_at: new Date().toISOString().slice(0,10) });
+  } else {
+    const i = products.findIndex(x => x.id === editingId);
+    products[i] = { ...products[i], ...data };
+  }
+  closeModal("modal-form");
+  renderAdmin();
+  renderProducts();
+}
+
+// ── DELETE ────────────────────────────────────────
+function confirmDelete() {
+  products = products.filter(x => x.id !== deleteId);
+  closeModal("modal-del");
+  renderAdmin();
+  renderProducts();
+}
+
+// ── INIT ──────────────────────────────────────────
+renderProducts();
+</script>
+</body>
+</html>
